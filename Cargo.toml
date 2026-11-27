@@ -1,0 +1,25 @@
+[package]
+name = "meta-cleaner"
+version = "0.1.0"
+edition = "2024"
+description = "Privacy-first, non-destructive, pure-Rust terminal application for stripping metadata from image and video files"
+license = "MIT"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+clap = { version = "4.6", features = ["derive"] }
+crc32fast = "1.5"
+crossterm = "0.29"
+dirs = "7.0"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif", "tiff", "bmp"] }
+img-parts = "0.4"
+kamadak-exif = "0.6"
+ratatui = { version = "0.30", features = ["crossterm_0_29"] }
+thiserror = "2.0"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem"] }
+
+[dev-dependencies]
+sha2 = "0.11"
+tempfile = "3.27"
